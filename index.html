@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0f14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><title>ENGLISH — учу английский по своим словам</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f14;--ink:#eef3f6;--mut:#8fa1ac;--c:#2bb5d8;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 Roboto,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.serif{font-weight:500}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;font-size:13px;font-weight:500}
+nav .m{display:flex;gap:28px}.logo{letter-spacing:.2em;font-weight:700}
+.ai{background:#05080b;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 22px;margin:0;box-shadow:0 0 18px rgba(43,181,216,.25)}
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 5vw 60px;background:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#bfe,transparent),radial-gradient(1px 1px at 60px 110px,#fff,transparent),linear-gradient(#06182a,#0b3550 55%,#0a0f14);background-size:190px 130px,190px 130px,190px 130px,190px 130px,100% 100%}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:46%}
+.hero>*{position:relative;z-index:2}.hero>svg{z-index:1}
+.hero h1{font-size:clamp(46px,13vw,150px);letter-spacing:.22em;margin:0 0 0 .22em;font-weight:500}
+.sub{letter-spacing:.5em;font-size:12px;color:#7fa0b4;margin:10px 0 50px}
+.dest{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.dest a{display:block;min-width:200px;text-align:left;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:14px 20px;font-size:12px;letter-spacing:.2em}
+.dest a small{display:block;color:var(--mut);letter-spacing:.1em;margin-top:2px}
+.dest a:hover{border-color:var(--c)}
+[hidden]{display:none!important}body.home nav .m{display:none}.op{display:none}.bk{display:block;max-width:760px;margin:0 auto 18px;text-align:left;color:var(--c);font-size:13px;letter-spacing:.1em}
+.sec{min-height:100vh;padding:110px 6vw 40px;text-align:center;background:linear-gradient(#0a0f14,#12100f)}
+.sec h2{font-size:clamp(22px,3.2vw,34px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+.sec p{color:#b6c3cb;max-width:520px;margin:0 auto 18px}
+.card{display:block;max-width:760px;margin:26px auto 0;text-align:left;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+.sec.open .card{display:block}
+input,textarea,select{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;margin:6px 0}
+textarea{min-height:90px;resize:vertical}
+button{background:var(--c);color:#06202a;border:0;border-radius:999px;padding:9px 22px;margin:6px 8px 6px 0;font:700 12px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+button:hover,button:focus-visible{background:#6fd6ee;outline:none}
+.tabs button{background:none;border:1px solid var(--line);color:var(--mut)}.tabs button.on{border-color:var(--c);color:var(--c)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:4px;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}.chip:hover{border-color:var(--c);background:rgba(43,181,216,.15)}.chip a{padding:0 6px}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--mut)}
+.chip.g i{background:#6fcf8e}.chip.b i{background:#e57373}
+.big{font-size:34px;margin:10px 0}.mut{color:var(--mut);font-size:13px}
+.msg{padding:8px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}.msg b{color:var(--c)}
+#chat{max-height:300px;overflow:auto}.ok{color:#6fcf8e}.no{color:#e57373}
+#ap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:3vw;right:3vw;max-width:520px;margin-left:auto;z-index:9;background:#0d1a22;border:1px solid var(--c);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}#ap #chat{max-height:38vh}
+footer{min-height:100vh;padding:110px 6vw 40px;text-align:center;color:var(--mut);font-size:13px;background:#12100f}
+#hist{max-width:640px;margin:14px auto;text-align:left}
+@media(max-width:700px){nav .m{display:none}.hero h1{letter-spacing:.12em}.sub{letter-spacing:.25em}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(50px) scale(.8);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}3%{opacity:1}12%{opacity:0;transform:translate(-420px,300px) rotate(-35deg)}100%{opacity:0}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes track{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.18em}}
+@keyframes glowp{0%,100%{box-shadow:0 0 12px rgba(43,181,216,.25)}50%{box-shadow:0 0 26px rgba(43,181,216,.7)}}
+@keyframes shim{to{background-position:200% 0}}
+@keyframes rp{to{transform:scale(2.5);opacity:0}}
+@keyframes slide{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1.5px 1.5px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 130px 100px,#cff,transparent),radial-gradient(1.5px 1.5px at 180px 30px,#fff,transparent);background-size:230px 150px;animation:tw 3s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;top:12%;left:72%;width:130px;height:2px;z-index:1;pointer-events:none;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 7s 2s infinite}
+.hero svg{transition:transform .3s ease-out}
+.hero h1 span{display:inline-block;animation:drop 1s cubic-bezier(.2,.8,.2,1) backwards}
+.sub{animation:up 1s .9s backwards}
+.dest a{animation:up .8s backwards;transition:transform .2s,border-color .3s,box-shadow .3s}
+.dest a:nth-child(1){animation-delay:1.1s}.dest a:nth-child(2){animation-delay:1.25s}.dest a:nth-child(3){animation-delay:1.4s}.dest a:nth-child(4){animation-delay:1.55s}
+.dest a:hover{border-color:var(--c);box-shadow:0 12px 40px rgba(43,181,216,.35)}
+.sec:not([hidden]),footer:not([hidden]){animation:up .6s backwards}
+.sec h2{animation:track 1s cubic-bezier(.2,.8,.2,1) backwards}
+.card{transition:box-shadow .3s,border-color .3s}.card:hover{border-color:rgba(43,181,216,.5);box-shadow:0 10px 40px rgba(43,181,216,.12)}
+#fc>*,#pr>*,#out>*,#o2>*,.msg{animation:up .4s backwards}
+.chip{animation:pop .35s backwards}.ok{animation:pop .5s}.no{animation:shake .4s}
+#ap:not([hidden]){animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+.ai{animation:glowp 2.8s ease-in-out infinite}
+.logo{background:linear-gradient(90deg,#fff,#2bb5d8,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4s linear infinite}
+button{position:relative;overflow:hidden;transition:transform .15s,background .25s}button:hover{transform:translateY(-2px) scale(1.04)}button:active{transform:scale(.95)}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+input,textarea,select{transition:border-color .25s,box-shadow .25s}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(43,181,216,.25)}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(43,181,216,.16),transparent 65%);pointer-events:none;z-index:7;transition:transform .12s linear}
+@media(hover:none){#glow{display:none}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><span></span><div class="m"><a href="#words">Слова</a><a href="#known">Знания</a><a href="#practice">Практика</a><a href="#history">История</a></div><button class="ai" onclick="tp()">💬 Помощник</button></nav>
+<div id="ap" hidden><div class="mut">Помощник знает твои слова и уровень <a href="#" onclick="tp();return false" style="float:right">закрыть ✕</a></div><div id="chat"></div><input id="ci" placeholder="Напиши сообщение" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">Отправить</button><button onclick="quick('Дай подсказку к текущему заданию')">Подсказка</button><button onclick="quick('Объясни по-русски')">Объясни по-русски</button><button onclick="quick('Сыграем сценку в кафе. Ты официант, говори по-английски очень просто, после каждой моей реплики коротко исправляй ошибки по-русски.')">Сценка</button><button onclick="quick('Напиши короткую историю на 6 предложений из моих новых слов, потом задай 3 вопроса по ней.')">История</button><button onclick="quick('Составь мне план занятия на сегодня на 15 минут по моим слабым местам.')">План</button></div>
+
+<header class="hero" id="top">
+<svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="gl" cx=".7" cy="1" r=".6"><stop offset="0" stop-color="#d9742b" stop-opacity=".55"/><stop offset="1" stop-color="#d9742b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="400" fill="url(#gl)"/><path d="M0 400V250L180 200L330 260L520 120L640 90L760 170L900 230L1100 150L1260 240L1440 190V400Z" fill="#05090d"/><path d="M0 400V330L240 290L500 340L800 300L1100 350L1440 310V400Z" fill="#020406"/></svg>
+<h1>ENGLISH</h1><div class="sub">ПЛАН ТВОЕГО ОБУЧЕНИЯ</div>
+<div class="dest"><a href="#words">МОИ СЛОВА<small>Открыть →</small></a><a href="#known">ЧТО Я ЗНАЮ<small>Открыть →</small></a><a href="#practice">ПРАКТИКА<small>Открыть →</small></a><a href="#history">ИСТОРИЯ<small>Открыть →</small></a></div></header>
+
+<section class="sec" id="s1"><a class="bk" href="#home">← Назад</a><h2>Мои слова</h2><p>Впиши новые слова по одному на строку: слово — перевод. Все задания будут строиться вокруг них.</p><button class="op" onclick="tg(this)">Открыть</button>
+<div class="card"><textarea id="nw" placeholder="apple — яблоко&#10;table — стол"></textarea>
+<button onclick="addW()">Добавить</button><button onclick="fillAI()">Дополнить с ИИ</button><div id="chips"></div><div class="mut" style="margin-top:18px">Карточки</div><div id="fc"></div></div></section>
+
+<section class="sec" id="s2"><a class="bk" href="#home">← Назад</a><h2>Что я знаю</h2><p>Помощник и задания не выйдут за рамки того, что ты прошёл.</p><button class="op" onclick="tg(this)">Открыть</button>
+<div class="card"><select id="lv"><option>A1</option><option>A1+ (выше A1)</option><option>A2−</option><option>A2</option></select>
+<textarea id="gr" placeholder="Пройденная грамматика: to be, Present Simple, there is/are, can…"></textarea>
+<textarea id="kw" placeholder="Слова, которые я уже знаю (через запятую)"></textarea>
+<button onclick="saveK()">Сохранить</button><span id="ks" class="mut"></span></div></section>
+
+<section class="sec" id="s3"><a class="bk" href="#home">← Назад</a><h2>Практика</h2><p>Слова с ошибками возвращаются чаще, новые слова урока тоже.</p><div class="mut" id="st"></div><button class="op" onclick="tg(this)">Открыть</button><button onclick="endL()">Закончить урок</button>
+<div class="card"><div class="tabs"><button data-t="dict" class="on">Диктант</button><button data-t="speak">Говорение</button><button data-t="sent">Предложение</button><button data-t="rid">Загадка</button><button data-t="diary">Дневник</button><button data-t="les">Урок ИИ</button><button data-t="err">Ошибки</button></div><div id="pr"></div></div></section>
+
+<footer><a class="bk" href="#home">← Назад</a><h2 style="letter-spacing:.18em;font-weight:500;color:var(--ink);font-size:22px;margin:0 0 14px">ИСТОРИЯ УРОКОВ</h2>
+<div id="hist"></div><br>
+<button onclick="exp()">Скачать словарь</button><button onclick="document.getElementById('imp').click()">Загрузить словарь</button>
+<input type="file" id="imp" accept=".json" hidden></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={words:[],known:{lv:'A1+ (выше A1)',gr:'',kw:''},lessons:[],errs:[],days:[],cur:{words:[],tasks:[]}},ref=null,L=null,smp=null,P={t:'dict',w:null},C={w:null,f:0},chat=[];
+async function init(){
+ try{const l=localStorage.getItem('lexa');if(l)S={...S,...JSON.parse(l)}}catch(e){}
+ try{if(window.claude){const u=await claude.use('user'),id=u&&await u.id(),db=await claude.use('db');
+  if(db&&id){ref=db.collection('data/users/'+id).doc('state');const s=await ref.get();if(s.exists)S={...S,...JSON.parse(s.data().json)}}}
+  smp=window.claude?await claude.use('sample'):null}catch(e){}
+ $('#lv').value=S.known.lv;$('#gr').value=S.known.gr;$('#kw').value=S.known.kw;render();drawP();drawC();
+ $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...S,...JSON.parse(r.result)};save();render()}catch(x){alert('Файл не подошёл')}};r.readAsText(f)};
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');P={t:b.dataset.t,w:null};drawP()});
+}
+async function save(){try{localStorage.setItem('lexa',JSON.stringify(S))}catch(e){}try{if(ref)await ref.set({json:JSON.stringify(S)})}catch(e){}}
+function render(){
+ $('#chips').innerHTML=S.words.map((x,i)=>`<span class="chip ${x.ok>x.bad?'g':x.bad>x.ok?'b':''}"><i></i>${esc(x.w)}${x.tr?' — '+esc(x.tr):''} <a href="#" onclick="rm(${i});return false">×</a></span>`).join('')||'<p class="mut">Пока пусто — добавь первые слова.</p>';
+ const ok=S.words.reduce((a,x)=>a+x.ok,0),bad=S.words.reduce((a,x)=>a+x.bad,0);
+ $('#st').textContent=`Слов: ${S.words.length} · верно: ${ok} · ошибок: ${bad} · серия: ${streak()} дн.`;
+ $('#hist').innerHTML=S.lessons.map(l=>`<p><b style="color:var(--ink)">${esc(l.d)}</b><br>Слова: ${esc(l.words.join(', ')||'—')}<br>Грамматика: ${esc(l.g||'—')}<br>Задания: ${esc(l.tasks.join('; ')||'—')}</p>`).join('')||'<p>Пока нет уроков.</p>';
+}
+function addW(){const t=$('#nw').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ t.forEach(l=>{const p=l.split(/\s[-—–:=]\s|\t/),w=p[0].trim().toLowerCase();if(!w||S.words.some(x=>x.w===w))return;S.words.push({w,tr:(p[1]||'').trim(),ex:'',ok:0,bad:0});S.cur.words.push(w)});
+ $('#nw').value='';save();render();drawC()}
+function rm(i){S.words.splice(i,1);save();render();drawC()}
+function saveK(){S.known={lv:$('#lv').value,gr:$('#gr').value,kw:$('#kw').value};save();$('#ks').textContent='Сохранено ✓'}
+function ctx(){const w=S.words.filter(x=>x.bad>x.ok).map(x=>x.w).join(', ');
+ return`Профиль ученика: уровень ${S.known.lv}; пройденная грамматика: ${S.known.gr||'не указана'}; известные слова: ${S.known.kw||'—'}; слова, которые учит: ${S.words.map(x=>x.w).slice(-30).join(', ')}; новые слова урока: ${S.cur.words.join(', ')||'—'}; слабые слова: ${w||'—'}; частые ошибки ученика: ${S.errs.slice(0,6).map(e=>e.r).join(' | ')||'—'}. Ты настоящий учитель: хвали за успехи, объясняй шаг за шагом, после объяснения задай один проверочный вопрос и возвращайся к слабым местам. Ученик говорит по-русски. Используй только простые слова и пройденную грамматику, объясняй по-русски коротко и доброжелательно.`}
+async function ask(p,tier,json){if(!smp&&window.claude){try{smp=await claude.use('sample')}catch(e){}}if(!smp)throw new Error(window.claude?'ИИ не подключился. Разреши доступ в окне запроса и обнови страницу.':'В этой версии ИИ не подключён. Остальные задания работают.');
+ const f=json?smp.json:smp;const r=await f(ctx()+'\n\n'+p,{modelTier:tier||'default',cache:false});return json?r:r.text}
+function pick(){const a=[];S.words.forEach(x=>{const n=1+Math.max(0,x.bad-x.ok)*2+(S.cur.words.includes(x.w)?2:0);for(let k=0;k<n;k++)a.push(x)});return a[Math.random()*a.length|0]||null}
+function mark(w,g,task){day();if(g)burst();w.ok+=g?1:0;w.bad+=g?0:1;S.cur.tasks.push(task+' '+w.w+(g?' ✓':' ✗'));save();render()}
+async function fillAI(){const m=S.words.filter(x=>!x.tr||!x.ex);if(!m.length)return;
+ try{const r=await ask('Для слов: '+m.map(x=>x.w).join(', ')+'. Верни JSON-массив объектов {"w":"слово","tr":"перевод на русский","ex":"простой пример на английском"}.','quick',1);
+ r.forEach(o=>{const x=S.words.find(y=>y.w===String(o.w).toLowerCase());if(x){x.tr=x.tr||o.tr;x.ex=o.ex}});save();render();drawC()}catch(e){alert(e.message||'Ошибка ИИ')}}
+function drawC(){const w=C.w=C.w&&S.words.includes(C.w)?C.w:pick();
+ $('#fc').innerHTML=w?`<div class="big serif">${esc(w.w)}</div>${C.f?`<p>${esc(w.tr||'—')}</p><p class="mut">${esc(w.ex)}</p><button onclick="cd(1)">Знаю</button><button onclick="cd(0)">Не знаю</button>`:`<button onclick="C.f=1;drawC()">Показать перевод</button><button onclick="say(C.w.w)">🔊</button>`}`:'<p class="mut">Добавь слова слева — карточки появятся здесь.</p>'}
+function cd(g){mark(C.w,g,'карточка');C.f=0;C.w=null;drawC()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const nx='<button onclick="P.w=null;drawP()">Дальше</button>';
+function drawP(){const o=$('#pr');if(!S.words.length){o.innerHTML='<p class="mut">Сначала добавь слова.</p>';return}
+ const w=P.w=P.w||pick(),t=P.t;
+ if(t==='dict')o.innerHTML=`<p>Послушай и напиши слово.</p><button onclick="say(P.w.w)">🔊 Слушать</button><input id="pi" placeholder="Что ты услышал?"><button onclick="chk()">Проверить</button>${nx}<div id="out"></div>`;
+ if(t==='speak')o.innerHTML=`<div class="big serif">${esc(w.w)}</div><p class="mut">${esc(w.tr)}</p><button onclick="say(P.w.w)">🔊 Образец</button><button onclick="spk()">🎤 Сказать</button>${nx}<div id="out"></div>`;
+ if(t==='sent')o.innerHTML=`<div class="big serif">${esc(w.w)}</div><p class="mut">${esc(w.tr)}</p><textarea id="pi" placeholder="Напиши своё предложение с этим словом"></textarea><button onclick="chkS()">Проверить с ИИ</button>${nx}<div id="out"></div>`;
+ if(t==='rid')o.innerHTML=`<button onclick="rid()">Новая загадка</button>${nx}<div id="out"></div>`}
+function chk(){const w=P.w,g=$('#pi').value.trim().toLowerCase()===w.w;mark(w,g,'диктант');$('#out').innerHTML=g?'<p class="ok">Верно!</p>':`<p class="no">Правильно: ${esc(w.w)}</p>`}
+function spk(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,w=P.w;
+ if(!R){$('#out').innerHTML='<p class="mut">Распознавание речи не работает в этом браузере. Скажи сам и отметь:</p><button onclick="sm(1)">Получилось</button><button onclick="sm(0)">Нет</button>';return}
+ const r=new R();r.lang='en-US';r.onresult=e=>{const s=e.results[0][0].transcript,g=s.toLowerCase().includes(w.w);mark(w,g,'говорение');$('#out').innerHTML=`<p class="${g?'ok':'no'}">Услышал: ${esc(s)}</p>`};r.onerror=()=>$('#out').innerHTML='<p class="no">Не удалось записать. Проверь микрофон.</p>';r.start()}
+function sm(g){mark(P.w,g,'говорение');P.w=null;drawP()}
+async function chkS(){const w=P.w,s=$('#pi').value.trim();if(!s)return;$('#out').textContent='Проверяю…';
+ try{const r=await ask(`Слово: ${w.w}. Предложение ученика: «${s}». Первой строкой напиши ВЕРНО или ОШИБКА, потом дай исправленный вариант и объясни по-русски в 2–3 фразах.`,'default');mark(w,/^\s*ВЕРНО/i.test(r),'предложение');$('#out').innerHTML=`<p class="msg">${esc(r)}</p>`}catch(e){$('#out').textContent=e.message||'Ошибка ИИ'}}
+async function rid(){const w=P.w;$('#out').textContent='Придумываю…';
+ try{const r=await ask(`Напиши загадку на английском для уровня A1–A2 про слово «${w.w}», не называя его. Верни JSON {"riddle":"текст"}.`,'quick',1);
+ $('#out').innerHTML=`<p class="serif" style="font-size:20px">${esc(r.riddle)}</p><input id="pi" placeholder="Твой ответ"><button onclick="gs()">Ответить</button><button onclick="alert('Первая буква: '+P.w.w[0]+', букв: '+P.w.w.length)">Подсказка</button><div id="o2"></div>`}catch(e){$('#out').textContent=e.message||'Ошибка ИИ'}}
+function gs(){const g=$('#pi').value.trim().toLowerCase()===P.w.w;mark(P.w,g,'загадка');$('#o2').innerHTML=g?'<p class="ok">Верно!</p>':`<p class="no">Ответ: ${esc(P.w.w)}</p>`}
+function endL(){if(!S.cur.words.length&&!S.cur.tasks.length)return;S.lessons.unshift({d:new Date().toLocaleDateString('ru'),words:S.cur.words,g:S.known.gr,tasks:S.cur.tasks});S.cur={words:[],tasks:[]};save();render()}
+async function send(){const t=$('#ci').value.trim();if(!t)return;$('#ci').value='';chat.push(['Я',t]);dc();
+ const h=chat.slice(-8,-1).map(m=>m[0]+': '+m[1]).join('\n');
+ try{const r=await ask(`Ты репетитор. История:\n${h}\nУченик: ${t}\nСейчас в практике слово: ${P.w?P.w.w:'нет'}.\nОтветь коротко. Если просят подсказку — давай намёк, а не готовый ответ.`,'default');chat.push(['Помощник',r])}catch(e){chat.push(['Помощник',e.message||'Ошибка ИИ'])}dc()}
+function dc(){const c=$('#chat');c.innerHTML=chat.map(m=>`<div class="msg"><b>${m[0]}:</b> ${esc(m[1])}</div>`).join('');c.scrollTop=c.scrollHeight}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='slovar.json';a.click()}
+function tg(b){const s=b.closest('.sec'),o=!s.classList.contains('open');document.querySelectorAll('.sec').forEach(x=>{x.classList.remove('open');x.querySelector('.op').textContent='Открыть'});if(o){s.classList.add('open');b.textContent='Свернуть';s.scrollIntoView({block:'start'})}}
+document.querySelectorAll('nav a,.dest a').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.classList.contains('sec')&&!s.classList.contains('open'))s.querySelector('.op').click()}));
+function tp(){const a=$('#ap');a.hidden=!a.hidden;if(!a.hidden)$('#ci').focus()}function quick(t){$('#ci').value=t;send()}
+function day(){const d=new Date().toISOString().slice(0,10);if(!S.days.includes(d))S.days.push(d)}
+function streak(){let n=0,d=new Date();while(S.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+function addErr(r,s,f){S.errs.unshift({r,s,f:f||''});S.errs=S.errs.slice(0,40);save()}
+const _dp=drawP;drawP=function(){const t=P.t,o=$('#pr');
+ if(t==='diary')o.innerHTML=`<p>Напиши 2–3 простых предложения о своём дне по-английски.</p><textarea id='pi'></textarea><button onclick='diary()'>Проверить с ИИ</button><div id='out'></div>`;
+ else if(t==='les')o.innerHTML=`<p class='mut'>ИИ выберет тему под твой уровень и слабые места, объяснит и даст 5 заданий.</p><button onclick='lesson()'>Создать урок на сегодня</button><div id='out'></div>`;
+ else if(t==='err')o.innerHTML=S.errs.length?S.errs.map(e=>`<p><b>${esc(e.r)}</b><br><span class='mut'>${esc(e.s)} → ${esc(e.f)}</span></p>`).join(''):'<p class="mut">Ошибок пока нет. Они появятся после проверки предложений и дневника.</p>';
+ else _dp()};
+async function chkS(){const w=P.w,s=$('#pi').value.trim();if(!s)return;$('#out').textContent='Проверяю…';
+ try{const r=await ask(`Слово: ${w.w}. Предложение ученика: «${s}». Верни JSON {"ok":true или false,"fixed":"исправленное предложение","why":"объяснение по-русски в 1–2 фразах","rule":"короткое правило по-русски или пустая строка"}.`,'default',1);
+ mark(w,!!r.ok,'предложение');if(!r.ok&&r.rule)addErr(r.rule,s,r.fixed);
+ $('#out').innerHTML=`<p class='${r.ok?'ok':'no'}'>${r.ok?'Верно!':'Есть ошибка'}</p><p><b>${esc(r.fixed||s)}</b></p><p class='mut'>${esc(r.why||'')}</p>`}catch(e){$('#out').textContent=e.message||'Ошибка ИИ'}}
+async function diary(){const s=$('#pi').value.trim();if(!s)return;$('#out').textContent='Проверяю…';
+ try{const r=await ask(`Ученик написал дневник: «${s}». Верни JSON {"fixed":"исправленный текст","notes":["короткое объяснение ошибки по-русски"],"rules":["короткое правило по-русски"],"praise":"одна фраза похвалы по-русски"}.`,'default',1);
+ (r.rules||[]).slice(0,3).forEach(x=>addErr(x,s,r.fixed));day();S.cur.tasks.push('дневник');save();render();
+ $('#out').innerHTML=`<p class='ok'>${esc(r.praise||'')}</p><p><b>${esc(r.fixed||s)}</b></p>`+(r.notes||[]).map(n=>`<p class='mut'>• ${esc(n)}</p>`).join('')}catch(e){$('#out').textContent=e.message||'Ошибка ИИ'}}
+async function lesson(){$('#out').textContent='Готовлю урок…';
+ try{L=await ask('Составь мини-урок на 10 минут. Выбери одну тему грамматики чуть выше уровня ученика или ту, где он ошибается. Верни JSON {"topic":"название","explain":"простое объяснение по-русски, 3–4 фразы","examples":["3 примера на английском с переводом через тире, по возможности с его словами"],"tasks":[{"q":"английское предложение с пропуском ___","a":"правильное слово","hint":"подсказка по-русски"}]}. Ровно 5 заданий.','default',1);drawL()}catch(e){$('#out').textContent=e.message||'Ошибка ИИ'}}
+function drawL(){$('#out').innerHTML=`<h3 class='serif'>${esc(L.topic)}</h3><p>${esc(L.explain)}</p>`+(L.examples||[]).map(x=>`<p class='mut'>• ${esc(x)}</p>`).join('')+L.tasks.map((t,i)=>`<p>${i+1}. ${esc(t.q)} <span class='mut'>(${esc(t.hint||'')})</span></p><input id='l${i}'>`).join('')+`<button onclick='chkL()'>Проверить</button><div id='o2'></div>`}
+function chkL(){let n=0;const o=L.tasks.map((t,i)=>{const g=$('#l'+i).value.trim().toLowerCase()===String(t.a).trim().toLowerCase();n+=g?1:0;return `<p class='${g?'ok':'no'}'>${i+1}. ${g?'верно':'правильно: '+esc(t.a)}</p>`}).join('');day();S.cur.tasks.push('урок «'+L.topic+'» '+n+'/'+L.tasks.length);save();render();$('#o2').innerHTML=o+`<p>Результат: ${n}/${L.tasks.length}</p><button onclick='addG(this)'>Понял — добавить в пройденное</button>`}
+function addG(b){S.known.gr+=(S.known.gr?', ':'')+L.topic;save();$('#gr').value=S.known.gr;b.textContent='Добавлено ✓'}
+function burst(){const e=['✨','⭐','🎉','💫'];for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=e[i%4];s.style.cssText='position:fixed;left:50%;top:55%;font-size:22px;z-index:20;pointer-events:none';document.body.appendChild(s);const a=Math.random()*6.28,d=90+Math.random()*130;s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-60}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
+const hs=$('.hero svg');
+
+document.querySelectorAll('.dest a').forEach(a=>{a.onmousemove=e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.transform=`perspective(500px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`};a.onmouseleave=()=>a.style.transform=''});
+$('.hero h1').innerHTML=[...'ENGLISH'].map((c,i)=>`<span style="animation-delay:${i*.09}s">${c}</span>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+function pick(){const a=[];S.words.forEach(x=>{if(x===pick.l&&S.words.length>1)return;const n=1+Math.max(0,x.bad-x.ok)*2+(S.cur.words.includes(x.w)?2:0);for(let k=0;k<n;k++)a.push(x)});return pick.l=a[Math.random()*a.length|0]||null}
+function nextC(){C.w=pick();C.f=0;drawC()}
+function drawC(){if(!C.w||!S.words.includes(C.w))C.w=pick();const w=C.w;
+ $('#fc').innerHTML=w?`<div class='big serif'>${esc(w.w)}</div><button onclick='say(C.w.w)'>🔊 Произнести</button>${C.f?`<p>${esc(w.tr||'—')}</p><p class='mut'>${esc(w.ex||'')}</p><button onclick='cd(1)'>Знаю</button><button onclick='cd(0)'>Не знаю</button>`:`<button onclick='C.f=1;drawC()'>Показать перевод</button>`}<button onclick='nextC()'>Другое слово →</button>`:`<p class='mut'>Добавь слова — карточки появятся здесь.</p>`}
+function cd(g){mark(C.w,g,'карточка');nextC()}
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||e.target.closest('a'))return;const w=S.words[[...c.parentNode.children].indexOf(c)];if(!w)return;C.w=w;C.f=0;pick.l=w;drawC();$('#fc').scrollIntoView({behavior:'smooth',block:'nearest'})});
+const V={words:'#s1',known:'#s2',practice:'#s3',history:'footer'};
+function route(){const h=location.hash.slice(1),v=V[h]?h:'home';document.body.classList.toggle('home',v==='home');$('#top').hidden=v!=='home';Object.keys(V).forEach(k=>$(V[k]).hidden=k!==v);scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+init();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
